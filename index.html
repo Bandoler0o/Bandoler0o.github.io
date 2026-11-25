@@ -298,14 +298,16 @@ pre.json{font:13px/1.75 var(--mono);white-space:pre-wrap;color:var(--text)}
             <ul class="es">
               <li>Modernización digital de los procesos de una empresa industrial.</li>
               <li>Gestión y administración del ERP Golden.NET.</li>
+              <li>Diseño y desarrollo de un ERP propio como plugin de WordPress (ventas, producción, calidad, almacén, tesorería y contabilidad), en uso en la empresa y pensado para sustituir progresivamente a Golden.NET.</li>
               <li>Desarrollo de la web corporativa y de una aplicación interna de seguimiento de obras y control de calidad (PHP + SQL).</li>
             </ul>
             <ul class="en">
               <li>Digital modernisation of processes in an industrial company.</li>
               <li>Management and administration of the Golden.NET ERP.</li>
+              <li>Designed and built an in-house ERP as a WordPress plugin (sales, production, quality, warehouse, treasury and accounting), in use at the company and meant to gradually replace Golden.NET.</li>
               <li>Built the corporate website and an internal job-tracking and quality-control app (PHP + SQL).</li>
             </ul>
-            <div class="chips"><span class="chip">Golden.NET ERP</span><span class="chip">PHP</span><span class="chip">SQL</span><span class="chip">Web</span></div>
+            <div class="chips"><span class="chip">Golden.NET ERP</span><span class="chip">WordPress</span><span class="chip">PHP</span><span class="chip">MariaDB / SQL</span><span class="chip">Web</span></div>
           </div>
 
           <div class="job card">
@@ -381,6 +383,27 @@ pre.json{font:13px/1.75 var(--mono);white-space:pre-wrap;color:var(--text)}
         <div class="cmt">// projects.tf</div>
         <h2><span class="k">◆</span> <span class="es">Proyectos</span><span class="en">Projects</span></h2>
         <div class="projects">
+          <div class="card proj wide">
+            <div class="fn"><span>industrial_erp.tf</span><span class="badge">★ 2025–2026 · v0.27</span></div>
+            <h3><span class="es">WP Industrial ERP · ERP para una empresa de pintura industrial</span><span class="en">WP Industrial ERP · ERP for an industrial painting company</span></h3>
+            <div class="row">
+              <div>
+                <p class="es">ERP completo hecho como plugin de WordPress y en uso en producción: ofertas, pedidos, albaranes por camión, partes firmados por el cliente, certificaciones mensuales, control de calidad (PPI con punto de rocío y espesores), almacén, tesorería, CRM y contabilidad de partida doble con modelos de Hacienda. Permisos por áreas (el encargado de taller no ve precios), verificación en dos pasos, copias cifradas AES-256, importación desde Golden.NET y demo reproducible con Docker Compose (MariaDB + WordPress).</p>
+                <p class="en">A complete ERP built as a WordPress plugin and running in production: quotes, orders, per-truck delivery notes, customer-signed work reports, monthly certifications, quality control (inspection reports with dew point and film thickness), warehouse, treasury, CRM and double-entry accounting with tax forms. Per-area permissions (the foreman never sees prices), two-step verification, AES-256 encrypted backups, import from Golden.NET and a reproducible Docker Compose demo (MariaDB + WordPress).</p>
+                <div class="chips" style="margin-bottom:14px"><span class="chip g">WordPress</span><span class="chip g">PHP 8</span><span class="chip">MariaDB</span><span class="chip">Docker Compose</span><span class="chip">2FA · TOTP</span><span class="chip">AES-256</span><span class="chip">Excel / PDF</span></div>
+                <a class="btn" href="https://github.com/Bandoler0o/wp-industrial-erp" target="_blank" rel="noopener">git/ <span class="es">ver documentación y capturas</span><span class="en">view docs &amp; screenshots</span> ↗</a>
+              </div>
+<div class="diagram">oferta ─▶ pedido ─┬─▶ albaranes/camión ─▶ PPI
+                  └─▶ partes (PT/PR)
+                          │
+          certificación ◀─┘ ─▶ factura ─▶ cobro
+                                   │
+                         asiento contable auto
+
+docker ▸ mariadb ─ wordpress ─ setup (demo)
+seguridad ▸ 2FA · sesiones · copias AES-256</div>
+            </div>
+          </div>
           <div class="card proj wide">
             <div class="fn"><span>windows_domain.tf</span><span class="badge">★ Lab ASIR · 2024</span></div>
             <h3><span class="es">Dominio Windows Server para empresa ficticia (ASIRSA.ES)</span><span class="en">Windows Server domain for a fictitious company (ASIRSA.ES)</span></h3>
@@ -524,7 +547,7 @@ DISK  ▸ RAID-5 · backup dom 08:00 · CPU&gt;70% ⚠</div>
 const skills = [
   {g:"systems:", items:[["Windows Server",3],["Linux",2],["Active Directory",2],["Group Policy (GPO)",2],["Hyper-V",2],["VMware",1]]},
   {g:"networking:", items:[["Cisco routers & switches",2],["TCP/IP · VLAN · DHCP · DNS",2],["Firewalls & access control",2]]},
-  {g:"automation:", items:[["PowerShell",2],["Bash",2],["SQL",2],["PHP",2]]},
+  {g:"automation:", items:[["PowerShell",2],["Bash",2],["SQL",2],["PHP",2],["WordPress (plugins)",2]]},
   {g:"monitoring_backup:", items:[["Zabbix",2],["Nagios",2],["Acronis",2],["Windows Server Backup",2]]},
   {g:"cloud_containers:", items:[["AWS",1],["Azure",1],["Docker",1]]},
   {g:"itsm_business:", items:[["ServiceNow",3],["ERP Golden.NET",3],["User support",3]]}
