@@ -13,7 +13,7 @@
 <meta property="og:image:height" content="627">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="author" content="Sergio García Márquez">
-<title>Sergio García Márquez · Sistemas y Redes</title>
+<title>Sergio García Márquez · Administrador de Sistemas y Redes</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -158,33 +158,54 @@ pre.json{font:13px/1.75 var(--mono);white-space:pre-wrap;color:var(--text)}
   .titlebar .t{display:none}
   .titlebar .dots{flex:1}
 }
+
+/* consola de red */
+:root{--bg:#10161c;--panel:#161e26;--panel2:#1d2731;--line:#27333f;--line2:#354452;--cy:#f2c14e;--cb:#4aa8ff;--co:#ff8a4c}
+.app{grid-template-columns:258px 1fr}
+.explorer h6{text-transform:none;letter-spacing:0;font-size:12px;color:var(--accent)}
+.ifh,.file{display:grid;grid-template-columns:52px 1fr 40px;gap:6px;padding:6px 16px}
+.ifh{font-size:11px;color:var(--dim);border-bottom:1px solid var(--line)}
+.pt{color:var(--dim)}.up{color:var(--accent);text-align:right}
+.tabs{background:linear-gradient(#2b3640,#202a33);border-bottom:3px solid #0a0f14;padding:8px 14px;gap:6px;align-items:stretch}
+.model{display:flex;flex-direction:column;justify-content:center;padding-right:14px;margin-right:4px;border-right:1px solid #3b4955;font:11px/1.4 var(--mono);color:#93a5b5;white-space:nowrap}
+.model b{color:#fff;font-size:12px}
+.tab,.tab.on{flex:1;min-width:76px;flex-direction:column;gap:3px;padding:4px 4px 2px;border:0;border-radius:6px;font-size:11px;color:#a9bac9;background:none;box-shadow:none}
+.tab:hover{text-decoration:none;color:#fff}.tab.on{color:#fff;background:#111920}
+.tab svg{width:32px;height:24px}.tab rect{fill:#0a0f14;stroke:#56677a}.tab path{fill:#1b2630}.tab .pins{stroke:var(--cy);stroke-width:1.3}
+.tab.on rect{stroke:var(--accent)}.tab.on path:not(.pins){fill:var(--cb)}
+.leds{display:flex;gap:18px}.leds i{width:6px;height:4px;border-radius:1px;background:#2f8f70}
+.tab.on .leds i{background:var(--accent)}.tab.on .leds i:last-child{background:var(--cy);animation:b .7s steps(1) infinite}
+.content{max-width:1120px;padding-top:22px}
+.cmt{color:var(--accent)}
+.hero{display:grid;grid-template-columns:1.05fr 1fr;gap:30px;align-items:center}
+.hero-name{font-size:clamp(32px,3.6vw,48px)}.hero-name span{background:none;color:var(--accent)}
+.topo{width:100%;max-width:460px;justify-self:center}
+.w{fill:none;stroke-width:2.5}.w.cy{stroke:var(--cy)}.w.cb{stroke:var(--cb)}.w.co{stroke:var(--co)}.w.vpn{stroke:var(--violet);stroke-dasharray:5 4}
+.pk{fill:#fff}.nd rect{fill:#1d2731;stroke:#4b5d6e}.nd.core rect{stroke:var(--accent);stroke-width:2}.nd circle{fill:var(--accent)}
+.nd text{fill:#fff;font:600 13px var(--mono);text-anchor:middle}.nd .s{fill:#a3b5c5;font-weight:400;font-size:10.5px}
+@media (max-width:1240px){.hero{grid-template-columns:1fr}}
+@media (max-width:1000px){.app{grid-template-columns:1fr}.tabs{display:none}}
+@media (prefers-reduced-motion:reduce){.pk{display:none}*{animation:none !important}}
 </style>
 </head>
 <body class="lang-es">
 <div class="app">
   <div class="titlebar">
     <div class="dots"><i></i><i></i><i></i></div>
-    <div class="t">sergio@netops: ~/portfolio — Visual Sysadmin Code</div>
+    <div class="t">sergio@netops: consola de red</div>
     <div class="lang"><button data-l="es" class="on">ES</button><button data-l="en">EN</button></div>
   </div>
 
-  <nav class="activity" aria-hidden="true">
-    <span class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h6l2 2h8v14H4z"/></svg></span>
-    <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="6"/><path d="m20 20-4-4"/></svg></span>
-    <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="6" cy="6" r="2"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="12" r="2"/><path d="M6 8v8M8 6c6 0 8 2 8 4"/></svg></span>
-    <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="6" rx="1"/><rect x="3" y="14" width="18" height="6" rx="1"/><path d="M7 7h.01M7 17h.01"/></svg></span>
-  </nav>
-
   <aside class="explorer">
-    <h6><span class="es">Explorador</span><span class="en">Explorer</span></h6>
-    <div class="folder">▾ ~/portfolio</div>
-    <div class="file" data-go="home"><span class="ic sh">$_</span>home.sh</div>
-    <div class="file" data-go="about"><span class="ic md">M↓</span>about_me.md</div>
-    <div class="file" data-go="work"><span class="ic json">{}</span>work_history.json</div>
-    <div class="file" data-go="skills"><span class="ic yml">≡</span>skills.yml</div>
-    <div class="file" data-go="projects"><span class="ic tf">◆</span>projects.tf</div>
-    <div class="file" data-go="training"><span class="ic json">{}</span>training.json</div>
-    <div class="file" data-go="contact"><span class="ic sh">$_</span>contact.sh</div>
+    <h6>show interfaces status</h6>
+    <div class="ifh"><span>Port</span><span>Name</span><span>Status</span></div>
+    <div class="file" data-go="home"><span class="pt">Gi0/1</span><span><span class="es">Inicio</span><span class="en">Home</span></span><span class="up">up</span></div>
+    <div class="file" data-go="about"><span class="pt">Gi0/2</span><span><span class="es">Sobre mí</span><span class="en">About</span></span><span class="up">up</span></div>
+    <div class="file" data-go="work"><span class="pt">Gi0/3</span><span><span class="es">Experiencia</span><span class="en">Work</span></span><span class="up">up</span></div>
+    <div class="file" data-go="skills"><span class="pt">Gi0/4</span><span><span class="es">Habilidades</span><span class="en">Skills</span></span><span class="up">up</span></div>
+    <div class="file" data-go="projects"><span class="pt">Gi0/5</span><span><span class="es">Proyectos</span><span class="en">Projects</span></span><span class="up">up</span></div>
+    <div class="file" data-go="training"><span class="pt">Gi0/6</span><span><span class="es">Formación</span><span class="en">Training</span></span><span class="up">up</span></div>
+    <div class="file" data-go="contact"><span class="pt">Gi0/7</span><span><span class="es">Contacto</span><span class="en">Contact</span></span><span class="up">up</span></div>
     <div class="net">
       <div><span class="pulse"></span><b>ONLINE</b></div>
       <div style="margin-top:6px">host: huelva.es</div>
@@ -195,13 +216,14 @@ pre.json{font:13px/1.75 var(--mono);white-space:pre-wrap;color:var(--text)}
 
   <main class="main">
     <div class="tabs" id="tabs">
-      <div class="tab" data-go="home"><span class="ic sh">$_</span>home.sh</div>
-      <div class="tab" data-go="about"><span class="ic md">M↓</span>about_me.md</div>
-      <div class="tab" data-go="work"><span class="ic json">{}</span>work_history.json</div>
-      <div class="tab" data-go="skills"><span class="ic yml">≡</span>skills.yml</div>
-      <div class="tab" data-go="projects"><span class="ic tf">◆</span>projects.tf</div>
-      <div class="tab" data-go="training"><span class="ic json">{}</span>training.json</div>
-      <div class="tab" data-go="contact"><span class="ic sh">$_</span>contact.sh</div>
+      <div class="model"><b>SW-CORE</b><span>7 × GbE</span></div>
+      <a class="tab" href="#home" data-go="home"><span class="leds"><i></i><i></i></span><svg viewBox="0 0 34 26" aria-hidden="true"><rect x="1" y="1" width="32" height="24" rx="3"/><path d="M6 21V10h5V6h12v4h5v11z"/><path class="pins" d="M10 21v-4M13 21v-4M16 21v-4M19 21v-4M22 21v-4"/></svg><span><span class="es">Inicio</span><span class="en">Home</span></span></a>
+      <a class="tab" href="#about" data-go="about"><span class="leds"><i></i><i></i></span><svg viewBox="0 0 34 26" aria-hidden="true"><rect x="1" y="1" width="32" height="24" rx="3"/><path d="M6 21V10h5V6h12v4h5v11z"/><path class="pins" d="M10 21v-4M13 21v-4M16 21v-4M19 21v-4M22 21v-4"/></svg><span><span class="es">Sobre mí</span><span class="en">About</span></span></a>
+      <a class="tab" href="#work" data-go="work"><span class="leds"><i></i><i></i></span><svg viewBox="0 0 34 26" aria-hidden="true"><rect x="1" y="1" width="32" height="24" rx="3"/><path d="M6 21V10h5V6h12v4h5v11z"/><path class="pins" d="M10 21v-4M13 21v-4M16 21v-4M19 21v-4M22 21v-4"/></svg><span><span class="es">Experiencia</span><span class="en">Work</span></span></a>
+      <a class="tab" href="#skills" data-go="skills"><span class="leds"><i></i><i></i></span><svg viewBox="0 0 34 26" aria-hidden="true"><rect x="1" y="1" width="32" height="24" rx="3"/><path d="M6 21V10h5V6h12v4h5v11z"/><path class="pins" d="M10 21v-4M13 21v-4M16 21v-4M19 21v-4M22 21v-4"/></svg><span><span class="es">Habilidades</span><span class="en">Skills</span></span></a>
+      <a class="tab" href="#projects" data-go="projects"><span class="leds"><i></i><i></i></span><svg viewBox="0 0 34 26" aria-hidden="true"><rect x="1" y="1" width="32" height="24" rx="3"/><path d="M6 21V10h5V6h12v4h5v11z"/><path class="pins" d="M10 21v-4M13 21v-4M16 21v-4M19 21v-4M22 21v-4"/></svg><span><span class="es">Proyectos</span><span class="en">Projects</span></span></a>
+      <a class="tab" href="#training" data-go="training"><span class="leds"><i></i><i></i></span><svg viewBox="0 0 34 26" aria-hidden="true"><rect x="1" y="1" width="32" height="24" rx="3"/><path d="M6 21V10h5V6h12v4h5v11z"/><path class="pins" d="M10 21v-4M13 21v-4M16 21v-4M19 21v-4M22 21v-4"/></svg><span><span class="es">Formación</span><span class="en">Training</span></span></a>
+      <a class="tab" href="#contact" data-go="contact"><span class="leds"><i></i><i></i></span><svg viewBox="0 0 34 26" aria-hidden="true"><rect x="1" y="1" width="32" height="24" rx="3"/><path d="M6 21V10h5V6h12v4h5v11z"/><path class="pins" d="M10 21v-4M13 21v-4M16 21v-4M19 21v-4M22 21v-4"/></svg><span><span class="es">Contacto</span><span class="en">Contact</span></span></a>
     </div>
 
     <div class="editor" id="editor">
@@ -214,6 +236,7 @@ pre.json{font:13px/1.75 var(--mono);white-space:pre-wrap;color:var(--text)}
           <div class="body">
             <div class="prompt">sergio@netops<span style="color:var(--text)">:</span><span class="p">~/home</span><span style="color:var(--text)">$</span> <span id="typed"></span><span class="cursor"></span></div>
             <div id="heroOut" style="opacity:0;transition:opacity .6s">
+              <div class="hero"><div>
               <div class="out">&gt; <span class="es">¡Hola! Soy</span><span class="en">Hi! I'm</span></div>
               <div class="hero-name">Sergio <span>García Márquez</span></div>
               <div class="role">// <span class="es">Administrador de Sistemas y Redes</span><span class="en">IT Systems &amp; Network Administrator</span></div>
@@ -227,9 +250,12 @@ pre.json{font:13px/1.75 var(--mono);white-space:pre-wrap;color:var(--text)}
               </div>
               <div class="btns">
                 <a class="btn pri" data-go="work" href="#work">./ver_experiencia <span class="en" style="display:none"></span></a>
-                <a class="btn" data-go="projects" href="#projects">cat projects.tf</a>
+                <a class="btn" data-go="projects" href="#projects">show projects</a>
                 <a class="btn" href="https://www.linkedin.com/in/sergio-garcia-marquez-138b29398/" target="_blank" rel="noopener">in/ LinkedIn ↗</a>
                 <a class="btn" href="https://github.com/Bandoler0o" target="_blank" rel="noopener">git/ GitHub ↗</a>
+              </div>
+              </div>
+              <svg class="topo" viewBox="0 0 400 398" role="img" aria-label="Topología: internet, router Cisco, switch con VLAN, Windows Server, Linux, Hyper-V, copias, monitorización y máquinas virtuales"><path id="w0" class="w cy" d="M200 53V87"/><path id="w1" class="w cy" d="M200 133V167"/><path id="w2" class="w cb" d="M170 213V240H62V267"/><path id="w3" class="w cb" d="M200 213V267"/><path id="w4" class="w cb" d="M230 213V240H338V267"/><path id="w5" class="w co" d="M62 313V357"/><path id="w6" class="w co" d="M200 313V357"/><path id="w7" class="w co" d="M338 313V357"/><path class="w vpn" d="M252 30H292"/><circle class="pk" r="3.2"><animateMotion dur="1.60s" begin="0.0s" repeatCount="indefinite" path="M200 53V87"/></circle><circle class="pk" r="3.2"><animateMotion dur="1.83s" begin="0.3s" repeatCount="indefinite" path="M200 133V167"/></circle><circle class="pk" r="3.2"><animateMotion dur="2.06s" begin="0.6s" repeatCount="indefinite" path="M170 213V240H62V267"/></circle><circle class="pk" r="3.2"><animateMotion dur="2.29s" begin="0.9s" repeatCount="indefinite" path="M200 213V267"/></circle><circle class="pk" r="3.2"><animateMotion dur="2.52s" begin="1.2s" repeatCount="indefinite" path="M230 213V240H338V267"/></circle><circle class="pk" r="3.2"><animateMotion dur="2.75s" begin="1.5s" repeatCount="indefinite" path="M62 313V357"/></circle><circle class="pk" r="3.2"><animateMotion dur="2.98s" begin="1.8s" repeatCount="indefinite" path="M200 313V357"/></circle><circle class="pk" r="3.2"><animateMotion dur="3.21s" begin="2.1s" repeatCount="indefinite" path="M338 313V357"/></circle><g class="nd " transform="translate(200 30)"><rect x="-52" y="-23" width="104" height="46" rx="6"/><circle cx="42" cy="-13" r="3"/><text y="-1">WAN</text><text class="s" y="14">internet</text></g><g class="nd " transform="translate(344 30)"><rect x="-52" y="-23" width="104" height="46" rx="6"/><circle cx="42" cy="-13" r="3"/><text y="-1">AWS</text><text class="s" y="14">EC2 · RDS</text></g><g class="nd " transform="translate(200 110)"><rect x="-52" y="-23" width="104" height="46" rx="6"/><circle cx="42" cy="-13" r="3"/><text y="-1">Router</text><text class="s" y="14">Cisco</text></g><g class="nd core" transform="translate(200 190)"><rect x="-75" y="-23" width="150" height="46" rx="6"/><circle cx="65" cy="-13" r="3"/><text y="-1">Switch</text><text class="s" y="14">VLAN · trunk</text></g><g class="nd " transform="translate(62 290)"><rect x="-52" y="-23" width="104" height="46" rx="6"/><circle cx="42" cy="-13" r="3"/><text y="-1">Windows</text><text class="s" y="14">AD · DNS · GPO</text></g><g class="nd " transform="translate(200 290)"><rect x="-52" y="-23" width="104" height="46" rx="6"/><circle cx="42" cy="-13" r="3"/><text y="-1">Linux</text><text class="s" y="14">Bash · SSH</text></g><g class="nd " transform="translate(338 290)"><rect x="-52" y="-23" width="104" height="46" rx="6"/><circle cx="42" cy="-13" r="3"/><text y="-1">Hyper-V</text><text class="s" y="14">host</text></g><g class="nd " transform="translate(62 369)"><rect x="-52" y="-23" width="104" height="46" rx="6"/><circle cx="42" cy="-13" r="3"/><text y="-1">Backup</text><text class="s" y="14">Acronis · WSB</text></g><g class="nd " transform="translate(200 369)"><rect x="-52" y="-23" width="104" height="46" rx="6"/><circle cx="42" cy="-13" r="3"/><text y="-1">Monitor</text><text class="s" y="14">Zabbix · Nagios</text></g><g class="nd " transform="translate(338 369)"><rect x="-52" y="-23" width="104" height="46" rx="6"/><circle cx="42" cy="-13" r="3"/><text y="-1">VMs</text><text class="s" y="14">guests</text></g></svg>
               </div>
             </div>
           </div>
@@ -238,19 +264,19 @@ pre.json{font:13px/1.75 var(--mono);white-space:pre-wrap;color:var(--text)}
 
       <!-- ABOUT -->
       <section id="about">
-        <div class="cmt">// about_me.md</div>
-        <h2><span class="k">#</span> <span class="es">Sobre mí</span><span class="en">About me</span></h2>
+        <div class="cmt">sw-core# show version</div>
+        <h2><span class="es">Sobre mí</span><span class="en">About me</span></h2>
         <div class="grid2">
           <div class="card md">
             <div class="fn"><span>bio.md</span><span>UTF-8</span></div>
             <h3><span class="es">Quién soy</span><span class="en">Who I am</span></h3>
             <p class="es">Técnico Superior en Administración de Sistemas Informáticos en Red (ASIR) con matrícula de honor. Empecé como IT System Administrator en CATEC, el Centro Avanzado de Tecnologías Aeroespaciales de Sevilla, dando soporte a equipos de I+D, laboratorios y a unas 100 personas.</p>
             <p class="en">Higher Technician in Networked Computer Systems Administration (ASIR), graduated with honours. I started as IT System Administrator at CATEC, the Advanced Center for Aerospace Technologies in Seville, supporting R&amp;D teams, labs and around 100 staff.</p>
-            <p class="es">Desde entonces he trabajado en entornos industriales: gestión de redes y tickets en Atlantic Copper, un servidor compartido para varias empresas y la modernización digital de una empresa de pintura industrial (ERP, web corporativa y aplicaciones internas).</p>
-            <p class="en">Since then I've worked in industrial environments: network management and ticketing at Atlantic Copper, a shared server for several companies, and the digital modernisation of an industrial coatings company (ERP, corporate website and internal apps).</p>
+            <p class="es">Desde entonces he trabajado en entornos industriales: gestión de redes y tickets en Atlantic Copper, un servidor compartido para varias empresas y la modernización digital de una empresa de pintura industrial (ERP y web corporativa).</p>
+            <p class="en">Since then I've worked in industrial environments: network management and ticketing at Atlantic Copper, a shared server for several companies, and the digital modernisation of an industrial coatings company (ERP and corporate website).</p>
             <h3><span class="es">Qué busco</span><span class="en">What I'm looking for</span></h3>
-            <p class="es">Un puesto de sistemas, redes, soporte o cloud donde seguir creciendo técnicamente. Me muevo a donde haga falta y no me asustan las guardias.</p>
-            <p class="en">A systems, networking, support or cloud role where I can keep growing technically. Happy to relocate, and on-call shifts don't scare me.</p>
+            <p class="es">Un puesto de sistemas, redes, soporte, cloud o implantación de ERP donde seguir creciendo técnicamente. Me muevo a donde haga falta y no me asustan las guardias.</p>
+            <p class="en">A systems, networking, support, cloud or ERP implementation role where I can keep growing technically. Happy to relocate, and on-call shifts don't scare me.</p>
           </div>
           <div class="card">
             <div class="fn"><span>fun_facts.json</span><span>JSON</span></div>
@@ -265,7 +291,7 @@ pre.json{font:13px/1.75 var(--mono);white-space:pre-wrap;color:var(--text)}
     <span class="kk">"francés"</span>: <span class="ss">"B1"</span>,
     <span class="kk">"japonés"</span>: <span class="ss">"básico 🇯🇵"</span>
   <span class="pp">}</span>,
-  <span class="kk">"aprendiendo"</span>: <span class="pp">[</span><span class="ss">"CCNA"</span>, <span class="ss">"Ing. Informática (UOC)"</span><span class="pp">]</span>
+  <span class="kk">"aprendiendo"</span>: <span class="pp">[</span><span class="ss">"Ing. Informática (UOC)"</span><span class="pp">]</span>
 <span class="pp">}</span></pre>
 <pre class="json en"><span class="pp">{</span>
   <span class="kk">"location"</span>: <span class="ss">"Huelva, Spain 🇪🇸"</span>,
@@ -278,7 +304,7 @@ pre.json{font:13px/1.75 var(--mono);white-space:pre-wrap;color:var(--text)}
     <span class="kk">"french"</span>: <span class="ss">"B1"</span>,
     <span class="kk">"japanese"</span>: <span class="ss">"basic 🇯🇵"</span>
   <span class="pp">}</span>,
-  <span class="kk">"learning"</span>: <span class="pp">[</span><span class="ss">"CCNA"</span>, <span class="ss">"BSc Computer Eng. (UOC)"</span><span class="pp">]</span>
+  <span class="kk">"learning"</span>: <span class="pp">[</span><span class="ss">"BSc Computer Eng. (UOC)"</span><span class="pp">]</span>
 <span class="pp">}</span></pre>
           </div>
         </div>
@@ -286,8 +312,8 @@ pre.json{font:13px/1.75 var(--mono);white-space:pre-wrap;color:var(--text)}
 
       <!-- WORK -->
       <section id="work">
-        <div class="cmt">// work_history.json</div>
-        <h2><span class="k">{}</span> <span class="es">Experiencia</span><span class="en">Experience</span></h2>
+        <div class="cmt">sw-core# show logging</div>
+        <h2><span class="es">Experiencia</span><span class="en">Experience</span></h2>
         <div class="timeline">
 
           <div class="job card">
@@ -298,14 +324,14 @@ pre.json{font:13px/1.75 var(--mono);white-space:pre-wrap;color:var(--text)}
             <ul class="es">
               <li>Modernización digital de los procesos de una empresa industrial.</li>
               <li>Gestión y administración del ERP Golden.NET.</li>
-              <li>Diseño y desarrollo de un ERP propio como plugin de WordPress (ventas, producción, calidad, almacén, tesorería y contabilidad), en uso en la empresa y pensado para sustituir progresivamente a Golden.NET.</li>
-              <li>Desarrollo de la web corporativa y de una aplicación interna de seguimiento de obras y control de calidad (PHP + SQL).</li>
+              <li>Diseño y desarrollo de un ERP propio como plugin de WordPress (ventas, producción, calidad, almacén, tesorería y contabilidad) para sustituir a Golden.NET. En pruebas, con uso en paralelo previsto para enero de 2027.</li>
+              <li>Desarrollo y mantenimiento de la web corporativa.</li>
             </ul>
             <ul class="en">
               <li>Digital modernisation of processes in an industrial company.</li>
               <li>Management and administration of the Golden.NET ERP.</li>
-              <li>Designed and built an in-house ERP as a WordPress plugin (sales, production, quality, warehouse, treasury and accounting), in use at the company and meant to gradually replace Golden.NET.</li>
-              <li>Built the corporate website and an internal job-tracking and quality-control app (PHP + SQL).</li>
+              <li>Designed and built an in-house ERP as a WordPress plugin (sales, production, quality, warehouse, treasury and accounting) to replace Golden.NET. In testing, with a parallel run planned for January 2027.</li>
+              <li>Built and maintain the corporate website.</li>
             </ul>
             <div class="chips"><span class="chip">Golden.NET ERP</span><span class="chip">WordPress</span><span class="chip">PHP</span><span class="chip">MariaDB / SQL</span><span class="chip">Web</span></div>
           </div>
@@ -368,8 +394,8 @@ pre.json{font:13px/1.75 var(--mono);white-space:pre-wrap;color:var(--text)}
 
       <!-- SKILLS -->
       <section id="skills">
-        <div class="cmt">// skills.yml</div>
-        <h2><span class="k">≡</span> <span class="es">Habilidades</span><span class="en">Skills</span></h2>
+        <div class="cmt">sw-core# show inventory</div>
+        <h2><span class="es">Habilidades</span><span class="en">Skills</span></h2>
         <div class="legend">
           <span class="lvl l3"><span class="es">uso diario</span><span class="en">daily use</span></span>
           <span class="lvl l2"><span class="es">con soltura</span><span class="en">comfortable</span></span>
@@ -380,32 +406,11 @@ pre.json{font:13px/1.75 var(--mono);white-space:pre-wrap;color:var(--text)}
 
       <!-- PROJECTS -->
       <section id="projects">
-        <div class="cmt">// projects.tf</div>
-        <h2><span class="k">◆</span> <span class="es">Proyectos</span><span class="en">Projects</span></h2>
+        <div class="cmt">sw-core# show running-config</div>
+        <h2><span class="es">Proyectos</span><span class="en">Projects</span></h2>
         <div class="projects">
           <div class="card proj wide">
-            <div class="fn"><span>industrial_erp.tf</span><span class="badge">★ 2026 · v0.27</span></div>
-            <h3><span class="es">WP Industrial ERP · ERP para una empresa de pintura industrial</span><span class="en">WP Industrial ERP · ERP for an industrial painting company</span></h3>
-            <div class="row">
-              <div>
-                <p class="es">ERP completo hecho como plugin de WordPress y en uso en producción: ofertas, pedidos, albaranes por camión, partes firmados por el cliente, certificaciones mensuales, control de calidad (PPI con punto de rocío y espesores), almacén, tesorería, CRM y contabilidad de partida doble con modelos de Hacienda. Permisos por áreas (el encargado de taller no ve precios), verificación en dos pasos, copias cifradas AES-256, importación desde Golden.NET y demo reproducible con Docker Compose (MariaDB + WordPress).</p>
-                <p class="en">A complete ERP built as a WordPress plugin and running in production: quotes, orders, per-truck delivery notes, customer-signed work reports, monthly certifications, quality control (inspection reports with dew point and film thickness), warehouse, treasury, CRM and double-entry accounting with tax forms. Per-area permissions (the foreman never sees prices), two-step verification, AES-256 encrypted backups, import from Golden.NET and a reproducible Docker Compose demo (MariaDB + WordPress).</p>
-                <div class="chips" style="margin-bottom:14px"><span class="chip g">WordPress</span><span class="chip g">PHP 8</span><span class="chip">MariaDB</span><span class="chip">Docker Compose</span><span class="chip">2FA · TOTP</span><span class="chip">AES-256</span><span class="chip">Excel / PDF</span></div>
-                <a class="btn" href="https://github.com/Bandoler0o/wp-industrial-erp" target="_blank" rel="noopener">git/ <span class="es">ver documentación y capturas</span><span class="en">view docs &amp; screenshots</span> ↗</a>
-              </div>
-<div class="diagram">oferta ─▶ pedido ─┬─▶ albaranes/camión ─▶ PPI
-                  └─▶ partes (PT/PR)
-                          │
-          certificación ◀─┘ ─▶ factura ─▶ cobro
-                                   │
-                         asiento contable auto
-
-docker ▸ mariadb ─ wordpress ─ setup (demo)
-seguridad ▸ 2FA · sesiones · copias AES-256</div>
-            </div>
-          </div>
-          <div class="card proj wide">
-            <div class="fn"><span>windows_domain.tf</span><span class="badge">★ Lab ASIR · 2024</span></div>
+            <div class="fn"><span>srv-dc-01</span><span class="badge">★ Lab ASIR · 2024</span></div>
             <h3><span class="es">Dominio Windows Server para empresa ficticia (ASIRSA.ES)</span><span class="en">Windows Server domain for a fictitious company (ASIRSA.ES)</span></h3>
             <div class="row">
               <div>
@@ -428,7 +433,7 @@ DISK  ▸ RAID-5 · backup dom 08:00 · CPU&gt;70% ⚠</div>
             </div>
           </div>
           <div class="card proj">
-            <div class="fn"><span>aws_ha_web.tf</span><span class="badge">ASIR · TFG</span></div>
+            <div class="fn"><span>aws-ha-web</span><span class="badge">ASIR · TFG</span></div>
             <h3><span class="es">Arquitectura web de alta disponibilidad en AWS</span><span class="en">High-availability web architecture on AWS</span></h3>
 <div class="diagram">  users ─▶ [ ALB ] ─┬─▶ EC2 · AZ-a
                     └─▶ EC2 · AZ-b
@@ -439,7 +444,7 @@ DISK  ▸ RAID-5 · backup dom 08:00 · CPU&gt;70% ⚠</div>
             <div class="chips"><span class="chip">AWS</span><span class="chip">Load balancing</span><span class="chip">HA</span></div>
           </div>
           <div class="card proj">
-            <div class="fn"><span>shared_server.tf</span><span class="badge w">Aceranía</span></div>
+            <div class="fn"><span>srv-multi-01</span><span class="badge w">Aceranía</span></div>
             <h3><span class="es">Servidor compartido multiempresa</span><span class="en">Multi-company shared server</span></h3>
 <div class="diagram">  empresa_A ─┐
   empresa_B ─┼─▶ [ server ] ─▶ backup
@@ -448,15 +453,29 @@ DISK  ▸ RAID-5 · backup dom 08:00 · CPU&gt;70% ⚠</div>
             <p class="en">A single server for three companies, with separated data, per-user permissions and scheduled backups.</p>
             <div class="chips"><span class="chip">Windows Server</span><span class="chip">Backups</span></div>
           </div>
-          <div class="card proj">
-            <div class="fn"><span>obras_app.tf</span><span class="badge v">Pinturas del Sur</span></div>
-            <h3><span class="es">App de seguimiento de obras y calidad</span><span class="en">Job-tracking &amp; quality app</span></h3>
-            <p class="es">Aplicación web interna para seguir cada obra y su control de calidad por envío, sustituyendo hojas de Excel dispersas por una base de datos central.</p>
-            <p class="en">Internal web app to track each job and its quality control per shipment, replacing scattered Excel sheets with a central database.</p>
-            <div class="chips"><span class="chip">PHP</span><span class="chip">SQL</span><span class="chip">Web</span></div>
+          <div class="card proj wide">
+            <div class="fn"><span>app-erp-01</span><span class="badge">★ 2026</span></div>
+            <h3><span class="es">WP Industrial ERP · ERP para una empresa de pintura industrial</span><span class="en">WP Industrial ERP · ERP for an industrial painting company</span></h3>
+            <div class="row">
+              <div>
+                <p class="es">ERP completo hecho como plugin de WordPress, en pruebas y con uso en paralelo previsto para enero de 2027: ofertas, pedidos, albaranes por camión, partes firmados por el cliente, certificaciones mensuales, control de calidad (PPI con punto de rocío y espesores), almacén, tesorería, CRM y contabilidad de partida doble con modelos de Hacienda. Permisos por áreas (el encargado de taller no ve precios), verificación en dos pasos, copias cifradas AES-256, importación desde Golden.NET y demo reproducible con Docker Compose (MariaDB + WordPress).</p>
+                <p class="en">A complete ERP built as a WordPress plugin, in testing with a parallel run planned for January 2027: quotes, orders, per-truck delivery notes, customer-signed work reports, monthly certifications, quality control (inspection reports with dew point and film thickness), warehouse, treasury, CRM and double-entry accounting with tax forms. Per-area permissions (the foreman never sees prices), two-step verification, AES-256 encrypted backups, import from Golden.NET and a reproducible Docker Compose demo (MariaDB + WordPress).</p>
+                <div class="chips" style="margin-bottom:14px"><span class="chip g">WordPress</span><span class="chip g">PHP 8</span><span class="chip">MariaDB</span><span class="chip">Docker Compose</span><span class="chip">2FA · TOTP</span><span class="chip">AES-256</span><span class="chip">Excel / PDF</span></div>
+                <a class="btn" href="https://github.com/Bandoler0o/wp-industrial-erp" target="_blank" rel="noopener">git/ <span class="es">ver documentación y capturas</span><span class="en">view docs &amp; screenshots</span> ↗</a>
+              </div>
+<div class="diagram">oferta ─▶ pedido ─┬─▶ albaranes/camión ─▶ PPI
+                  └─▶ partes (PT/PR)
+                          │
+          certificación ◀─┘ ─▶ factura ─▶ cobro
+                                   │
+                         asiento contable auto
+
+docker ▸ mariadb ─ wordpress ─ setup (demo)
+seguridad ▸ 2FA · sesiones · copias AES-256</div>
+            </div>
           </div>
-          <div class="card proj">
-            <div class="fn"><span>corporate_web.tf</span><span class="badge v">Pinturas del Sur</span></div>
+          <div class="card proj wide">
+            <div class="fn"><span>web-corp-01</span><span class="badge v">Pinturas del Sur</span></div>
             <h3><span class="es">Web corporativa</span><span class="en">Corporate website</span></h3>
             <p class="es">Diseño, desarrollo y puesta en producción de la web de la empresa, incluida la gestión del dominio.</p>
             <p class="en">Design, development and deployment of the company website, including domain management.</p>
@@ -467,8 +486,8 @@ DISK  ▸ RAID-5 · backup dom 08:00 · CPU&gt;70% ⚠</div>
 
       <!-- TRAINING -->
       <section id="training">
-        <div class="cmt">// training.json</div>
-        <h2><span class="k">{}</span> <span class="es">Formación</span><span class="en">Education</span></h2>
+        <div class="cmt">sw-core# show license</div>
+        <h2><span class="es">Formación</span><span class="en">Education</span></h2>
         <div class="ach">
           <div class="card">
             <span class="badge">✔ 2023 — 2025</span>
@@ -505,8 +524,8 @@ DISK  ▸ RAID-5 · backup dom 08:00 · CPU&gt;70% ⚠</div>
 
       <!-- CONTACT -->
       <section id="contact" class="contact">
-        <div class="cmt">// contact.sh</div>
-        <h2><span class="k">$</span> <span class="es">Contacto</span><span class="en">Contact</span></h2>
+        <div class="cmt">sw-core# ping sergio</div>
+        <h2><span class="es">Contacto</span><span class="en">Contact</span></h2>
         <div class="term">
           <div class="bar"><div class="dots"><i></i><i></i><i></i></div>&nbsp; bash — contact.sh</div>
           <div class="body">
@@ -538,7 +557,7 @@ DISK  ▸ RAID-5 · backup dom 08:00 · CPU&gt;70% ⚠</div>
 
   <footer class="status">
     <span>⎇ main</span><span>✓ 0 <span class="es">errores</span><span class="en">errors</span></span>
-    <span>⟳ uptime 99.9%</span>
+    <span>7/7 ports up</span>
     <div class="r"><span>Bash 5.2</span><span>UTF-8</span><span>LF</span><span>NetOps Theme</span></div>
   </footer>
 </div>
@@ -550,7 +569,7 @@ const skills = [
   {g:"automation:", items:[["PowerShell",2],["Bash",2],["SQL",2],["PHP",2],["WordPress (plugins)",2]]},
   {g:"monitoring_backup:", items:[["Zabbix",2],["Nagios",2],["Acronis",2],["Windows Server Backup",2]]},
   {g:"cloud_containers:", items:[["AWS",1],["Azure",1],["Docker",1]]},
-  {g:"itsm_business:", items:[["ServiceNow",3],["ERP Golden.NET",3],["User support",3]]}
+  {g:"itsm_business:", items:[["ServiceNow",3],["ERP Golden.NET",3],["Advanced Excel",3],["User support",3]]}
 ];
 const lvl = {3:["l3","uso diario","daily use"],2:["l2","con soltura","comfortable"],1:["l1","familiarizado","familiar"]};
 document.getElementById('skillsGrid').innerHTML = skills.map(s=>`
